@@ -1,0 +1,89 @@
+<form name="form">
+    <script>
+        function proses()
+        {
+            var tugas=document.form.tugas.value;
+            var uts=document.form.uts.value;
+            var uas=document.form.uas.value;
+            var total=tugas * 1 + uts * 1 + uas * 1;
+            document.form.total.value=total;
+            document.form.ratarata.value=total/3;
+        }
+    </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>Kalkulator</h1>
+            <table>
+                <tr>
+                    <td>
+                        Mata Kuliah
+                    </td>
+                    <td>
+                        : <input type="text" name="" id="">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Tugas
+                    </td>
+                    <td>
+                        : <input type="text" name="tugas" size="1">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        UTS
+                    </td>
+                    <td>
+                        : <input type="text" name="uts" size="1">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        UAS
+                    </td>
+                    <td>
+                        : <input type="text" name="uas" size="1">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <hr>
+                    </td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <td>
+                        Total
+                    </td>
+                    <td>
+                        : <input type="text" name="total" size="5">
+                    </td>
+                    <td>
+                        Rata Rata
+                    </td>
+                    <td>
+                        : <input type="text" name="ratarata" size="5">
+                    </td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <td>
+                        <input type="button" value="Proses" onclick="proses()">
+                        <input type="button" value="Reset" onclick="reset()">
+                    </td>
+                </tr>
+            </table>
+    </center>
+</body>
+</html>
+</form>

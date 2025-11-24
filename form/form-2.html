@@ -1,0 +1,94 @@
+<form name="form">
+    <script>
+        function kali()
+        {
+            var a=document.form.a.value;
+            var b=document.form.b.value;
+            var c=a * b;
+            document.form.c.value=c;
+        }
+        function tambah()
+        {
+            var a=document.form.a.value;
+            var b=document.form.b.value;
+            var c=a * 1 + b * 1;
+            document.form.c.value=c;
+        }
+        function kurang()
+        {
+            var a=document.form.a.value;
+            var b=document.form.b.value;
+            var c=a - b;
+            document.form.c.value=c;
+        }
+        function bagi()
+        {
+            var a=document.form.a.value;
+            var b=document.form.b.value;
+            var c=a / b;
+            document.form.c.value=c;
+        }
+        function kali()
+        {
+            var a=document.form.a.value;
+            var b=document.form.b.value;
+            var c=a * b;
+            document.form.c.value=c;
+        }
+    </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>Kalkulator</h1>
+        <hr>
+            <table>
+                <tr>
+                    <td>
+                        A
+                    </td>
+                    <td>
+                        : <input type="text" name="a" size="1">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        B
+                    </td>
+                    <td>
+                        : <input type="text" name="b" size="1">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <hr>
+                    </td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <td>
+                        C
+                    </td>
+                    <td>
+                        : <input type="text" name="c" size="1">
+                    </td>
+                </tr>
+            </table>
+            <hr>
+            <table>
+                <tr>
+                    <td>
+                        <input type="button" value="*" onclick="kali()"> <input type="button" value="+" onclick="tambah()"> <input type="button" value="-" onclick="kurang()"> <input type="button" value="/" onclick="bagi()"> <input type="button" value="C" onclick="clear()">
+                    </td>
+                </tr>
+            </table>
+    </center>
+</body>
+</html>
+</form>

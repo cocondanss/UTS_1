@@ -1,0 +1,139 @@
+<form name="form">
+    <script>
+        function proses()
+        {
+            var golongan=document.form.golongan.value;
+            if(golongan=="A") gaji_pokok=5000000;
+            if(golongan=="B") gaji_pokok=6000000;
+            if(golongan=="C") gaji_pokok=7000000;
+            document.form.gaji_pokok.value=gaji_pokok;
+
+            var anak=document.form.anak.value;
+            if(anak=="0") tunj_anak=gaji_pokok * 0;
+            if(anak=="1") tunj_anak=gaji_pokok * 10/100;
+            if(anak=="2") tunj_anak=gaji_pokok * 10 * 2 /100;
+            if(anak=="3") tunj_anak=gaji_pokok * 10 * 3 /100;
+            document.form.tunj_anak.value=tunj_anak;
+
+            tj_trans=0;
+            tj_makan=0;
+            tj_sehat=0;
+            var transportasi=document.form.transportasi.value;
+            if(transportasi) tunj_trans=0.1 * gaji_pokok;
+            document.form.tunj_lain.value=tunj_lain;
+            
+            var total_gaji=gaji_pokok + tunj_anak;
+            document.form.total_gaji.value=total_gaji;
+        }
+    </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>Program Gaji Pegawai</h1>
+            <table>
+                <tr>
+                    <td>
+                        Nama Pegawai
+                    </td>
+                    <td>
+                        : <input type="text" name="" id="">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Golongan
+                    </td>
+                    <td>
+                        A <input type="radio" name="golongan" value="A" id=""><br>
+                        B <input type="radio" name="golongan" value="B" id=""><br>
+                        C <input type="radio" name="golongan" value="C" id=""><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Anak
+                    </td>
+                    <td>
+                        <select name="anak">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Tunjangan
+                    </td>
+                    <td>
+                        <input type="checkbox" name="tunj_trans" value="transportasi">Transportasi <br>
+                        <input type="checkbox" name="tunj_makan" value="makan">Makan <br>
+                        <input type="checkbox" name="tunj_sehat" value="kesehatan">Kesehatan <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <hr>
+                    </td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <td>
+                        Gaji Pokok
+                    </td>
+                    <td>
+                        : <input type="text" name="gaji_pokok">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Tunjangan Anak
+                    </td>
+                    <td>
+                        : <input type="text" name="tunj_anak">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Tunjangan Lain Lain
+                    </td>
+                    <td>
+                        : <input type="text" name="tunj_lain">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <hr>
+                    </td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <td>
+                        Total Gaji
+                    </td>
+                    <td>
+                        : <input type="text" name="total_gaji" id="">
+                    </td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <td>
+                        <input type="button" value="Proses" onclick="proses()">
+                        <input type="button" value="Reset" onclick="reset()">
+                    </td>
+                </tr>
+            </table>
+    </center>
+</body>
+</html>
+</form>

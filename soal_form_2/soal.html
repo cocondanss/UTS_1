@@ -1,0 +1,219 @@
+<form name="form">
+    <script>
+        function proses()
+        {
+            var bagian=document.form.bagian.value;
+            var golongan=document.form.golongan.value;
+            gaji_pokok=0;
+            if(bagian=="keuangan")
+            {
+                if(golongan=="A") gaji_pokok=8000000;
+                if(golongan=="B") gaji_pokok=9000000;
+                if(golongan=="C") gaji_pokok=10000000;
+            }
+
+            if(bagian=="produksi")
+            {
+                if(golongan=="A") gaji_pokok=5000000;
+                if(golongan=="B") gaji_pokok=6000000;
+                if(golongan=="C") gaji_pokok=7000000;
+            }
+
+            if(bagian=="pemasaran")
+            {
+                if(golongan=="A") gaji_pokok=4000000;
+                if(golongan=="B") gaji_pokok=5000000;
+                if(golongan=="C") gaji_pokok=6000000;
+            }
+            document.form.gaji_pokok.value=gaji_pokok;
+
+            var tahun_masuk=document.form.tahun_masuk.value;
+            lama_kerja=2025 - tahun_masuk;
+            document.form.lama_kerja.value=lama_kerja;
+
+            tj_lama_kerja=0;
+            if(lama_kerja>3)
+            {
+                lama_kerja=lama_kerja - 3;
+                tj_lama_kerja = 0.1 * gaji_pokok * lama_kerja;
+            }
+            else
+            {
+                lama_kerja=0;
+                tj_lama_kerja = 0.1 * gaji_pokok * lama_kerja;
+            }
+            document.form.tj_lama_kerja.value=tj_lama_kerja;
+
+            makan=document.form.makan.checked;
+            tj_makan=0;
+            if(makan) tj_makan=0.1 * gaji_pokok;
+            document.form.tj_makan.value=tj_makan;
+
+            transport=document.form.transport.checked;
+            tj_transport=0;
+            if(transport) tj_transport=0.15 * gaji_pokok;
+            document.form.tj_transport.value=tj_transport;
+
+            kesehatan=document.form.kesehatan.checked;
+            tj_kesehatan=0;
+            if(kesehatan) tj_kesehatan=0.20 * gaji_pokok;
+            document.form.tj_kesehatan.value=tj_kesehatan;
+
+            total_gaji=document.form.total_gaji.value;
+            total_gaji=gaji_pokok + tj_kesehatan + tj_lama_kerja + tj_makan + tj_transport;
+            document.form.total_gaji.value=total_gaji;
+
+            
+            
+
+            // var golongan=document.form.golongan.value;
+            // if(golongan=="A") gaji_pokok=5000000;
+            // if(golongan=="B") gaji_pokok=6000000;
+            // if(golongan=="C") gaji_pokok=7000000;
+            // document.form.gaji_pokok.value=gaji_pokok;
+        }
+    </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>Program Gaji Pegawai</h1>
+            <hr>
+                <table>
+                    <tr>
+                        <td>
+                            Nama Pegawai
+                        </td>
+                        <td>
+                            : <input type="text" name="nama_pegawai" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Bagian
+                        </td>
+                        <td>
+                            : <input type="radio" name="bagian" value="keuangan" id="">Keuangan
+                            <input type="radio" name="bagian" value="produksi" id="">Produksi
+                            <input type="radio" name="bagian" value="pemasaran" id="">Pemasaran
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Golongan
+                        </td>
+                        <td>
+                            : <select name="golongan" id="">
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Tahun Masuk
+                        </td>
+                        <td>
+                            : <input type="text" name="tahun_masuk" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Tunjangan
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="makan" id="">Makan 10%
+                        </td>
+                        <td>
+                            <input type="text" name="tj_makan" id="" size="10">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="transport" id="">Transport 15%
+                        </td>
+                        <td>
+                            <input type="text" name="tj_transport" id="" size="10">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="kesehatan" id="">Kesehatan 20%
+                        </td>
+                        <td>
+                            <input type="text" name="tj_kesehatan" id="" size="10">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <hr>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Gaji Pokok
+                        </td>
+                        <td>
+                            : <input type="text" name="gaji_pokok" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Lama Kerja
+                        </td>
+                        <td>
+                            : <input type="text" name="lama_kerja" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Tj - Lama Kerja
+                        </td>
+                        <td>
+                            : <input type="text" name="tj_lama_kerja" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <hr>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Nama Pegawai
+                        </td>
+                        <td>
+                            : <input type="text" name="nama_pegawai" id="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Total Gaji
+                        </td>
+                        <td>
+                            : <input type="text" name="total_gaji" id="">
+                        </td>
+                    </tr>
+                </table>
+            <hr>
+
+            <table>
+                <tr>
+                    <td>
+                        <input type="button" value="Proses" onclick="proses()">
+                        <input type="button" value="Reset" onclick="reset()">
+                    </td>
+                </tr>
+            </table>
+    </center>
+</body>
+</html>
+</form>
